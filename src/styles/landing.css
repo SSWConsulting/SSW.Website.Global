@@ -1184,85 +1184,29 @@ section.block.sunken { background: var(--bg-sunken); }
 .benefit p { font-size: 16px; color: var(--text-neutral-weak); line-height: 1.55; margin: 0; }
 
 /* ───────────────────────── Certifications strip
-   Thin band between Benefits and Solutions that houses partner badges.
-   Designed to feel intentional with a single badge: tightened section
-   top/bottom padding + narrower block-head so the strip reads as a
-   connected rhythm element rather than a full-weight section. Scales
-   to a 2 or 3-up grid without changes if editors add more badges.
+   Badge(s) on the left, kicker/title/lead on the right. Stacks and
+   centers under 760px.
    ──────────────────────────────────────────────────────────────────── */
 section.block.cert-block {
   padding-top: calc(var(--section-pad) * 0.6);
   padding-bottom: calc(var(--section-pad) * 0.6);
 }
-.cert-block .block-head { max-width: 640px; margin-inline: auto; }
-.cert-block .block-head .section-title { font-size: clamp(24px, 3vw, 32px); }
-.cert-block .block-head .lead { font-size: 15px; }
-
-.cert-showcase {
-  margin-top: 28px;
+.cert-row {
   display: grid;
-  gap: 32px;
-  justify-items: center;
-}
-.cert-count-1 { grid-template-columns: 1fr; }
-.cert-count-2 { grid-template-columns: repeat(2, minmax(0, 220px)); justify-content: center; }
-.cert-count-3 { grid-template-columns: repeat(3, minmax(0, 220px)); justify-content: center; }
-@media (max-width: 760px) {
-  .cert-count-2, .cert-count-3 { grid-template-columns: 1fr; }
-}
-
-.cert-item {
-  display: flex;
-  flex-direction: column;
+  grid-template-columns: auto 1fr;
   align-items: center;
-  gap: 14px;
-  margin: 0;
+  gap: clamp(32px, 5vw, 64px);
+  max-width: 920px;
+  margin-inline: auto;
 }
-.cert-frame {
-  /* Subtle lifted frame so the badge reads as a hero credential rather
-     than a decoration. Keeps the badge's own styling intact (no color
-     tinting) while giving it presence against the page background. */
-  padding: 20px 28px;
-  background: var(--bg-raised);
-  border: 1px solid var(--stroke-neutral);
-  border-radius: calc(var(--edge) + 2px);
-  box-shadow: var(--shadow-sm);
-  transition:
-    transform var(--duration-normal) var(--ease-out),
-    box-shadow var(--duration-normal) var(--ease-out),
-    border-color var(--duration-normal) var(--ease-out);
-}
-.cert-item:hover .cert-frame,
-.cert-item:focus-within .cert-frame {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md, 0 10px 24px rgba(0, 0, 0, 0.18));
-  border-color: var(--stroke-neutral-strong, var(--stroke-neutral));
-}
-.cert-frame img {
-  display: block;
-  width: 220px;
-  max-width: 100%;
-  height: auto;
-}
-.cert-count-1 .cert-frame img { width: 260px; }
-
-.cert-item figcaption {
-  text-align: center;
-  font-size: 13.5px;
-  color: var(--text-neutral-weak);
-}
-.cert-link {
-  color: var(--text-neutral-weak);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  padding-bottom: 1px;
-  transition: color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
-}
-.cert-link i { font-size: 10px; margin-left: 2px; opacity: 0.7; }
-.cert-link:hover,
-.cert-link:focus-visible {
-  color: var(--text-neutral-strong);
-  border-bottom-color: var(--red-400);
+.cert-badges { display: flex; flex-wrap: wrap; gap: 24px; }
+.cert-badges a { display: block; }
+.cert-badges img { display: block; width: 240px; max-width: 100%; height: auto; }
+.cert-text .section-title { font-size: clamp(24px, 3vw, 32px); }
+.cert-text .lead { margin: 0; }
+@media (max-width: 760px) {
+  .cert-row { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .cert-badges { justify-content: center; }
 }
 
 .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
