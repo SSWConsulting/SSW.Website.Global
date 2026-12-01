@@ -49,6 +49,7 @@ const splitStatNumber = (s: string | null | undefined) => {
 };
 const stats = data.stats ?? [];
 const benefits = data.benefitsSection;
+const certifications = data.certificationsSection;
 const services = data.servicesSection;
 const how = data.howSection;
 const why = data.whySection;
@@ -222,6 +223,51 @@ const footer = data.footer;
             ))}
           </div>
         )}
+      </div>
+    </section>
+  )}
+
+  {/* Thin certifications strip — positioned between Benefits and Solutions.
+      Only renders when at least one badge is populated in Tina; the whole
+      section disappears if the items list is empty, so editors can hide it
+      without a code change. Designed to feel intentional with a single
+      badge, degrades naturally to a grid if editors add a second. */}
+  {certifications && certifications.items && certifications.items.length > 0 && (
+    <section class="block cert-block" id="certifications">
+      <div class="container">
+        <div class="block-head reveal">
+          {certifications.kicker && <div class="section-kicker" data-tina-field={tinaField(certifications, 'kicker')}>{certifications.kicker}</div>}
+          {certifications.title && <h2 class="section-title" data-tina-field={tinaField(certifications, 'title')}>{certifications.title}</h2>}
+          {certifications.lead && <p class="lead" data-tina-field={tinaField(certifications, 'lead')}>{certifications.lead}</p>}
+        </div>
+        <div class={`cert-showcase reveal cert-count-${certifications.items.length}`}>
+          {certifications.items.map((cert, i) => cert && cert.image && (
+            <figure class="cert-item" style={`--reveal-delay: ${i * 80}ms`}>
+              <div class="cert-frame">
+                <img
+                  src={cert.image}
+                  alt={cert.imageAlt ?? ''}
+                  loading="lazy"
+                  decoding="async"
+                  data-tina-field={tinaField(cert, 'image')}
+                />
+              </div>
+              {cert.href && cert.linkLabel && (
+                <figcaption>
+                  <a
+                    href={cert.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="cert-link"
+                    data-tina-field={tinaField(cert, 'linkLabel')}
+                  >
+                    {cert.linkLabel} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                  </a>
+                </figcaption>
+              )}
+            </figure>
+          ))}
+        </div>
       </div>
     </section>
   )}

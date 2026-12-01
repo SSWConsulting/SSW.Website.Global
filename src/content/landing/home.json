@@ -97,6 +97,20 @@
       }
     ]
   },
+  "certificationsSection": {
+    "kicker": "Recognized by Microsoft",
+    "title": "Microsoft-verified AI capability on Azure.",
+    "lead": "A small set of partners worldwide clear Microsoft's annual review on architecture, delivery practice, and customer outcomes — proof the pattern we bring to your Azure build is one Microsoft itself puts behind its name.",
+    "items": [
+      {
+        "image": "/images/company/microsoft-solutions-partner-ai-apps-azure.png",
+        "imageAlt": "Microsoft Solutions Partner badge — Cloud & AI Platforms, Specialist: AI Apps on Microsoft Azure",
+        "name": "Microsoft Solutions Partner — AI Apps on Azure",
+        "href": "https://www.microsoft.com/en-us/solution-providers",
+        "linkLabel": "How Microsoft verifies partners"
+      }
+    ]
+  },
   "servicesSection": {
     "kicker": "Solutions",
     "title": "From prototype to production.",

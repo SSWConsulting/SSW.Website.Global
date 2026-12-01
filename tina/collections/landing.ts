@@ -152,6 +152,33 @@ export const LandingCollection: Collection = {
 
     {
       type: "object",
+      name: "certificationsSection",
+      label: "Certifications strip",
+      description:
+        "Thin partner / certifications band shown between Benefits and Solutions. Leave the items list empty to hide the section.",
+      fields: [
+        { type: "string", name: "kicker", label: "Kicker" },
+        { type: "string", name: "title", label: "Section title" },
+        { type: "string", name: "lead", label: "Lead", ui: { component: "textarea" } },
+        {
+          type: "object",
+          name: "items",
+          label: "Badges",
+          list: true,
+          ui: { itemProps: (item) => ({ label: item?.name ?? "Badge" }) },
+          fields: [
+            { type: "image", name: "image", label: "Badge image" },
+            { type: "string", name: "imageAlt", label: "Alt text (accessibility)" },
+            { type: "string", name: "name", label: "Internal name (for the editor sidebar — not shown on the page)" },
+            { type: "string", name: "href", label: "Verification link (optional)" },
+            { type: "string", name: "linkLabel", label: "Link label (optional, e.g. 'View on Microsoft')" },
+          ],
+        },
+      ],
+    },
+
+    {
+      type: "object",
       name: "servicesSection",
       label: "Capabilities section",
       fields: [
