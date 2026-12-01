@@ -1195,7 +1195,7 @@ section.block.cert-block {
   padding-bottom: calc(var(--section-pad) * 0.6);
 }
 .cert-block .block-head { max-width: 640px; margin-inline: auto; }
-.cert-block .block-head .section-title { font-size: 28px; }
+.cert-block .block-head .section-title { font-size: clamp(24px, 3vw, 32px); }
 .cert-block .block-head .lead { font-size: 15px; }
 
 .cert-showcase {

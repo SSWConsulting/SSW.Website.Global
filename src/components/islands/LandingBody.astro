@@ -241,8 +241,8 @@ const footer = data.footer;
           {certifications.lead && <p class="lead" data-tina-field={tinaField(certifications, 'lead')}>{certifications.lead}</p>}
         </div>
         <div class={`cert-showcase reveal cert-count-${certifications.items.length}`}>
-          {certifications.items.map((cert, i) => cert && cert.image && (
-            <figure class="cert-item" style={`--reveal-delay: ${i * 80}ms`}>
+          {certifications.items.map((cert) => cert && cert.image && (
+            <figure class="cert-item">
               <div class="cert-frame">
                 <img
                   src={cert.image}
