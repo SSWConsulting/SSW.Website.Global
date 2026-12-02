@@ -1183,6 +1183,32 @@ section.block.sunken { background: var(--bg-sunken); }
 .benefit h3 { font-size: 18px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-neutral-strong); }
 .benefit p { font-size: 16px; color: var(--text-neutral-weak); line-height: 1.55; margin: 0; }
 
+/* ───────────────────────── Certifications strip
+   Badge(s) on the left, kicker/title/lead on the right. Stacks and
+   centers under 760px.
+   ──────────────────────────────────────────────────────────────────── */
+section.block.cert-block {
+  padding-top: calc(var(--section-pad) * 0.6);
+  padding-bottom: calc(var(--section-pad) * 0.6);
+}
+.cert-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: clamp(32px, 5vw, 64px);
+  max-width: 920px;
+  margin-inline: auto;
+}
+.cert-badges { display: flex; flex-wrap: wrap; gap: 24px; }
+.cert-badges a { display: block; }
+.cert-badges img { display: block; width: 240px; max-width: 100%; height: auto; }
+.cert-text .section-title { font-size: clamp(24px, 3vw, 32px); }
+.cert-text .lead { margin: 0; }
+@media (max-width: 760px) {
+  .cert-row { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .cert-badges { justify-content: center; }
+}
+
 .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 @media (max-width: 760px) { .services-grid { grid-template-columns: 1fr; } }
 /* Capabilities cards: presentational only — no link wraps the article, so we

@@ -49,6 +49,7 @@ const splitStatNumber = (s: string | null | undefined) => {
 };
 const stats = data.stats ?? [];
 const benefits = data.benefitsSection;
+const certifications = data.certificationsSection;
 const services = data.servicesSection;
 const how = data.howSection;
 const why = data.whySection;
@@ -222,6 +223,39 @@ const footer = data.footer;
             ))}
           </div>
         )}
+      </div>
+    </section>
+  )}
+
+  {/* Certifications strip: badge(s) on the left, copy on the right. Hidden
+      when the Tina badge list is empty. */}
+  {certifications && certifications.items && certifications.items.length > 0 && (
+    <section class="block cert-block" id="certifications">
+      <div class="container">
+        <div class="cert-row reveal">
+          <div class="cert-badges">
+            {certifications.items.map((cert) => {
+              if (!cert?.image) return null;
+              const img = (
+                <img
+                  src={cert.image}
+                  alt={cert.imageAlt ?? ''}
+                  loading="lazy"
+                  decoding="async"
+                  data-tina-field={tinaField(cert, 'image')}
+                />
+              );
+              return cert.href
+                ? <a href={cert.href} target="_blank" rel="noopener noreferrer">{img}</a>
+                : img;
+            })}
+          </div>
+          <div class="cert-text">
+            {certifications.kicker && <div class="section-kicker" data-tina-field={tinaField(certifications, 'kicker')}>{certifications.kicker}</div>}
+            {certifications.title && <h2 class="section-title" data-tina-field={tinaField(certifications, 'title')}>{certifications.title}</h2>}
+            {certifications.lead && <p class="lead" data-tina-field={tinaField(certifications, 'lead')}>{certifications.lead}</p>}
+          </div>
+        </div>
       </div>
     </section>
   )}
